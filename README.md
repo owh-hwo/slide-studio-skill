@@ -77,6 +77,8 @@ cd slide-studio-skill
 
 ## ใช้บน claude.ai
 
+**[คู่มือติดตั้งและใช้งานบน claude.ai (PDF 16 หน้า มีภาพประกอบ)](https://github.com/owh-hwo/slide-studio-skill/blob/main/docs/claude-ai-manual-th.pdf)** ครอบคลุมทั้ง slide-studio และ thai-humanizer
+
 1. ดาวน์โหลด [slide-studio.zip](https://github.com/owh-hwo/slide-studio-skill/releases/latest/download/slide-studio.zip) (ไม่ต้องแตกไฟล์)
 2. claude.ai: Settings → Capabilities → เปิด **Code execution and file creation**
 3. Customize → Skills → **+** → Create skill → **Upload a skill** → เลือกไฟล์ ZIP
