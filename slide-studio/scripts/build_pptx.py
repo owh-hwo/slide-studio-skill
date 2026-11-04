@@ -23,7 +23,7 @@ from pptx import Presentation
 from pptx.util import Emu
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chrome import CHROME  # noqa: E402
+from chrome import HEADLESS  # noqa: E402
 
 W, H = 12192000, 6858000  # 13.333 x 7.5 in, 16:9
 
@@ -31,7 +31,7 @@ W, H = 12192000, 6858000  # 13.333 x 7.5 in, 16:9
 def render(deck, i, png):
     # a near-uniform image is a slide caught before it painted: retry, then fail loudly
     for _ in range(3):
-        subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=2",
+        subprocess.run([*HEADLESS, "--hide-scrollbars", "--force-device-scale-factor=2",
                         "--window-size=1920,1080", "--virtual-time-budget=4000",
                         f"--screenshot={png}", deck.as_uri() + f"?preview={i}"],
                        capture_output=True, timeout=120)

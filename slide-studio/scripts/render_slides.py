@@ -12,11 +12,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chrome import CHROME  # noqa: E402
+from chrome import HEADLESS  # noqa: E402
 
 
 def run(args):
-    subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", *args], capture_output=True, timeout=180)
+    subprocess.run([*HEADLESS, "--hide-scrollbars", *args], capture_output=True, timeout=180)
 
 
 def main(deck, out, first=None, last=None):

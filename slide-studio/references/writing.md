@@ -65,6 +65,40 @@ the table. Not a second title.
 - Define a Thai term once per slide at first use if the brief asks for it.
 - Use the client's own names for their entities exactly as their system holds them.
 
+## Thai language pass (after the slides are written, before Verify)
+
+Slide text is short, so every stiff or translated-sounding phrase shows. Run this pass on every
+Thai deck: titles, leads, body lines, takeaways and speaker notes.
+
+```bash
+python <skill>/scripts/deck_text.py "<Deck>.html"     # -> <Deck>.text.md, one block per slide, lines tagged title:/lead:/take:/notes:
+```
+
+**If the `thai-humanizer` skill is available** (listed among your skills, in Claude Code or on
+claude.ai), use it in its embedded mode. This skill sets the genre, so it does not ask:
+`general` for slides and notes (`academic` only when the brief says the deck goes to an academic
+audience). Run its checker on the text file, e.g.
+`python -I <thai-humanizer>/scripts/thai_style_check.py "<Deck>.text.md" --top 5 --genre general`,
+read its references, then fix the sentences **in the HTML**. Slide lines are short: look at the
+actual hits and ignore per-1,000-word rates and sentence-length statistics.
+
+**If it is not available**, check these by eye:
+
+- Filler intensifiers and empty adverbs (อย่างมาก, อย่างยิ่ง, เป็นอย่างดี, อย่างมีประสิทธิภาพ,
+  ได้อย่างครบถ้วน): drop them unless a number backs them.
+- Calques and padding: ทำการ / มีการ / ดำเนินการ + verb, ในส่วนของ, ในแง่ของ, ถือเป็น, ส่งผลกระทบ
+  with no direction, สามารถ...ได้ where ได้ alone says it. Rewrite the sentence from its meaning, not word by word.
+- A connector opening line after line (นอกจากนี้, ดังนั้น, อย่างไรก็ตาม) when the line adds no new turn.
+- "ไม่ใช่ X แต่ Y" and other set-ups that dismiss something the sources never said.
+- No em or en dashes as punctuation; a space between Thai and English words; English technical
+  terms kept in English.
+- Do not touch the strength of a claim (อาจ, น่าจะ, คาดว่า stay), numbers, units, names, quotes,
+  the client's terms, or text inside `.nb` spans.
+
+Either way: the title must still state the same conclusion as the body and the takeaway. After
+edits, re-run `check_overflow.py` and `check_linebreaks.py`, because shorter or longer lines move
+the line breaks. Delete `<Deck>.text.md` when done; it is a working file.
+
 ## Facts, numbers, examples
 
 - Every client fact comes from a source the user gave or a system you read, with a date.

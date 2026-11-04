@@ -22,8 +22,14 @@ What you produce, inside the user's project folder:
   <Deck>.pptx / .pdf        exports (PPTX = one picture per slide + speaker notes)
 ```
 
-Skill paths below are relative to this skill's folder (`~/.claude/skills/slide-studio`).
-Run scripts with that full path; they work from any directory.
+Skill paths below are relative to this skill's folder (`~/.claude/skills/slide-studio`; on
+claude.ai or any other host, the folder that holds this SKILL.md). Run scripts with that full
+path; they work from any directory.
+
+**On a machine you do not know** (claude.ai, the API code tool, a container): run
+`python scripts/env_check.py --install` before Phase 3. It finds or installs a headless Chromium
+and the Python packages, and says whether the full workflow works. If it reports REDUCED, follow
+"No browser or packages" at the end of Phase 5.
 
 ---
 
@@ -78,17 +84,23 @@ Put deck-only CSS in the deck's `<style>`; never edit `assets/studio.css` or `th
 Diagrams: read [`references/diagrams.md`](references/diagrams.md). Draw in
 `diagrams/diagrams.py`, run it, never hand-edit SVG between `<!--DIAG:x-->` markers.
 
+Thai decks: when the slides are written, do the **Thai language pass** in `writing.md`
+(`scripts/deck_text.py`, then the `thai-humanizer` skill if it is available, or the short
+checklist there if not). Fix wording in the HTML, then go to Verify.
+
 ### Phase 4 · Verify (overflow is silent)
 
 Slides are fixed-size with `overflow:hidden`: text that does not fit simply disappears. So:
 
 ```bash
-python scripts/check_overflow.py "<Deck>.html"          # must say: no overflow, nothing near the footer rule
+python scripts/check_overflow.py "<Deck>.html"          # must say: no overflow, nothing near the footer rule;
+                                                        # every "look" (half-empty) slide gets .roomy, a fuller pattern or a merge
 python scripts/render_slides.py "<Deck>.html" <tmp-dir>   # one PNG per slide + PDF
 ```
 
 Then **look at every slide** (make a contact sheet of the PNGs and read it): one-word orphan
-lines in titles, half-empty slides, crowded tables, unreadable diagram text. The checklist and
+lines in titles, half-empty slides, crowded tables, unreadable diagram text. Then check that
+every number and date shown on more than one slide matches everywhere. The checklist and
 known traps are in [`references/verify.md`](references/verify.md). Sum `data-min` and compare
 with the time slot from the brief.
 
@@ -102,6 +114,20 @@ The PPTX holds one 3840x2160 picture per slide plus the speaker notes (bold kept
 exactly like the HTML; text is edited in the HTML and re-exported. In the final message: where
 the files are, slide count and minutes, how to present (Chrome: S, F, O), and in chat (never on
 the slides) anything assumed rather than verified and any open questions.
+
+### No browser or packages (reduced workflow)
+
+When `env_check.py` reports blocked scripts, build the deck as usual and change only this:
+
+- **No overflow check**: write to the capacities in `references/components.md` and stay under
+  them (shorter titles, fewer rows, one fewer bullet), since nothing will catch clipping here.
+  Tell the user the deck was not checked, and that opening it in Chrome shows a red banner
+  listing any slide whose content is cut off or crosses the footer rule (`assets/studio.js`).
+- **No PNG / PDF / PPTX**: deliver the project folder (zip it if the host allows only one
+  file). Tell the user how to finish on their own computer: Chrome Ctrl+P → Save as PDF gives
+  one slide per page; for PPTX, install this skill in Claude Code, or run
+  `pip install python-pptx Pillow` and `python <skill>/scripts/build_pptx.py "<Deck>.html"`.
+- **Never claim** that slides were checked or exported when the script did not run.
 
 ---
 
@@ -133,7 +159,7 @@ the slides) anything assumed rather than verified and any open questions.
 | `themes/*.json` | Five presets; copy one to start a custom theme |
 | `assets/previews/` | Pre-rendered preset previews + `index.html` to show the user |
 | `assets/templates/` | `gallery.html` (every pattern), `deck-shell.html`, `handout.html`, `diagrams.py` |
-| `scripts/` | `new_deck`, `make_theme`, `preview_theme`, `dg`, `check_overflow`, `render_slides`, `build_pptx`; `diagram_self_check` is for standalone diagram pages only |
+| `scripts/` | `env_check` (run first on an unknown machine), `deck_text` (slide text for the Thai language pass), `new_deck`, `make_theme`, `preview_theme`, `dg`, `check_overflow`, `check_linebreaks`, `render_slides`, `contact_sheet`, `build_pptx`; `chrome` finds the browser; `diagram_self_check` is for standalone diagram pages only |
 
 Licences: html-ppt runtime (MIT, `assets/runtime/html-ppt-LICENSE.txt`), diagram-design (MIT),
 Sarabun font (OFL, `assets/fonts/OFL.txt`).
