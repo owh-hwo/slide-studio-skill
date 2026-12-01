@@ -5,7 +5,8 @@
 Each function returns one SVG; DIAGRAMS maps the marker name to the function. The deck
 carries <!--DIAG:name--><!--/DIAG:name--> inside a <div class="dgwrap">. Never hand-edit
 the SVG between the markers: it is overwritten on every run.
-Read the skill's references/diagrams.md before drawing a new one.
+Read the skill's references/diagrams.md before drawing a new one (d.chart() for data charts;
+what becomes shapes, connectors and charts in the PPTX, and what becomes a picture).
 """
 from pathlib import Path
 

@@ -77,7 +77,7 @@ The full slide list (ghost deck) is Phase 2; C only fixes the frame.
 |---|---|---|
 | E1 | How many decks (one per session for multi-session training)? | one |
 | E2 | Handout (A4 landscape companion)? | training: yes; read-ahead: yes; others: no |
-| E3 | Exports: PPTX (picture per slide + notes), PDF? | both |
+| E3 | Exports: PPTX (editable PowerPoint objects + notes; a client .pptx template if they have one), PDF? | both |
 | E4 | Speaker notes: full spoken script, bullet cues, or none? | live delivery: full script |
 | E5 | File names and folder | `<project>/<Deck name>.html` |
 

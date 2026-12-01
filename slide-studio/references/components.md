@@ -34,6 +34,7 @@ Every slide carries `data-title` (presenter view) and `data-min` (minutes, for s
 | Cases | `.cases` > `.card` (`.hd` with num + `.tag.hl`, `p.sit`) | 3 | case studies, exercises |
 | Agenda | `.agenda` grid (`.t` number, text, `.d` page); `.hl` current, `.dim` done | 6 rows | agenda |
 | Diagram | `.dgwrap` > `<!--DIAG:name--><!--/DIAG:name-->`; `.dgwrap.fix` = natural height | 1 per slide | architecture, flow, process |
+| Chart | the same `.dgwrap`; drawn with `d.chart()` in `diagrams.py` (diagrams.md) | 1 to 2 per slide | column, bar, line, pie, doughnut; a real chart in the PPTX |
 | Quote | `p.quote` | 1 | a principle or client statement |
 | Inline | `span.path` (menu path), `span.tag` (`.hl`, `.brand`), `span.num`, `b` | | |
 | Mode label | `span.mode.demo` / `span.mode.lab` in the kicker | | training demo / lab slides |
@@ -48,6 +49,14 @@ Every slide carries `data-title` (presenter view) and `data-min` (minutes, for s
 - Sparse slide (body more than a third empty)? Add `roomy` to the `<section>` class: it scales up
   KPI tiles, compare cards, big tables, numbered grids and principles. For anything else add a
   per-slide class and a rule in the deck's `<style>`; do not edit studio.css.
+
+## In the PPTX
+
+Every pattern here becomes PowerPoint objects (text boxes, shapes with their text inside, real
+tables), measured from the Chrome layout, so new per-deck patterns export too. Three things do
+not carry over exactly: a chip inside a sentence (`span.tag`, `span.path`) becomes highlighted
+text without rounded corners; `box-shadow` and gradients are dropped; an SVG `<img>` or SVG logo
+is placed as a picture cut from the slide render.
 
 ## Per-deck CSS
 

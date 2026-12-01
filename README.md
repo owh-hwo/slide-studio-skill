@@ -20,7 +20,7 @@ Skill สำหรับ [Claude Code](https://claude.com/claude-code) ที่
 | **รูปแบบสไลด์** | ตาราง, ตาราง RAG, KPI tiles + แถบเทียบเป้า, phases, เปรียบเทียบทางเลือก, ตารางราคา, ขั้นตอนสาธิต, workshop, กรณีศึกษา, หน้าตัดสินใจ ฯลฯ ดูตัวอย่างครบใน `assets/templates/gallery.html` |
 | **Handout** | เอกสารประกอบ A4 แนวนอนที่ใช้ Theme เดียวกับสไลด์ (สำหรับงานอบรมหรือเอกสารแจก) |
 | **ตรวจคุณภาพ** | ตรวจเนื้อหาล้นหน้า (สไลด์ซ่อนส่วนที่ล้นแบบเงียบ ๆ) และกล่องประเด็นสำคัญที่ทับเส้นท้ายหน้า แล้ว render ทุกหน้าเป็นภาพรวมให้ตรวจด้วยตา |
-| **ส่งออก** | PPTX (ภาพคมชัด 4K ต่อหน้า + speaker notes) และ PDF ส่วนการนำเสนอเปิดใน Chrome ได้เลย: `S` presenter view, `F` เต็มจอ, `O` overview |
+| **ส่งออก** | PPTX ที่แก้ต่อใน PowerPoint ได้ (ข้อความ ตารางจริง แผนภาพที่เส้นเชื่อมติดกล่อง กราฟที่แก้ข้อมูลได้ + speaker notes) โดย HTML ยังเป็นต้นฉบับ และ PDF ส่วนการนำเสนอเปิดใน Chrome ได้เลย: `S` presenter view, `F` เต็มจอ, `O` overview |
 
 ![Theme ทั้ง 5 ชุด](docs/themes.png)
 
@@ -127,7 +127,9 @@ python $S/new_deck.py ./my-deck --theme navy-amber --name "Board Update" --title
 python $S/check_overflow.py "my-deck/Board Update.html"      # ต้องได้: no overflow, nothing near the footer rule
 python $S/render_slides.py "my-deck/Board Update.html" out    # PNG ทุกหน้า + PDF
 python $S/contact_sheet.py out                                # รวมทุกหน้าเป็นภาพเดียว out/sheet.png
-python $S/build_pptx.py "my-deck/Board Update.html"           # PPTX (ปิดไฟล์ใน PowerPoint ก่อน)
+python $S/build_pptx.py "my-deck/Board Update.html" --verify  # PPTX แบบ native (ปิดไฟล์ใน PowerPoint ก่อน)
+#   --template client.pptx [--layout "ชื่อ"] ใช้ master ของลูกค้า · --no-notes · --no-embed · --picture = หนึ่งภาพต่อหน้าแบบเดิม
+#   เครื่องที่มี PowerPoint: ฝังฟอนต์ให้ และ --verify เทียบจำนวนบรรทัดกับ Chrome (check_pptx.py ตรวจซ้ำภายหลัง)
 python $S/preview_theme.py my-theme.json preview.png          # ดูตัวอย่าง Theme ที่สร้างเอง
 ```
 

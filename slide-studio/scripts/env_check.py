@@ -5,6 +5,7 @@
 
 Run it first in a sandbox you do not know (claude.ai, the API code tool, a fresh container).
 Exit code 0 = full workflow, 1 = build works but some checks/exports are missing.
+PowerPoint is reported too but is optional: it embeds fonts in the native PPTX and runs check_pptx.
 """
 import importlib
 import shutil
@@ -19,7 +20,7 @@ NEEDS = {  # script -> what it needs besides Python
     "check_overflow / check_linebreaks": ["chrome"],
     "render_slides (PNG + PDF)": ["chrome", "pypdf"],
     "contact_sheet": ["PIL"],
-    "build_pptx": ["chrome", "pptx", "PIL"],
+    "build_pptx (native PPTX, or --picture)": ["chrome", "pptx", "PIL"],
     "preview_theme": ["chrome", "PIL", "pypdf"],
 }
 
@@ -94,6 +95,19 @@ def main():
         gaps = [n for n in needs if not avail[n]]
         full &= not gaps
         print(f"  {'ok     ' if not gaps else 'blocked'}  {script}" + (f"  (needs {', '.join(gaps)})" if gaps else ""))
+    # PowerPoint is optional: without it the native PPTX is still built, only not embedded or checked
+    try:
+        import ppt_app
+        ppt = ppt_app.available()
+    except Exception:  # noqa: BLE001
+        ppt = False
+    if ppt and sys.platform == "win32":
+        print("  ok       PowerPoint steps: embed fonts in the PPTX, check_pptx (line counts + slide PNGs)")
+    elif ppt:
+        print("  partly   PowerPoint steps: slide PNGs only on macOS; embed fonts by hand (Settings > Save)")
+    else:
+        print("  skipped  PowerPoint steps (no PowerPoint here): the PPTX is built without embedded fonts and "
+              "check_pptx is skipped; this does not make the workflow REDUCED")
     print("\nworkflow:", "FULL: follow SKILL.md as written" if full else
           "REDUCED: see 'No browser or packages' in SKILL.md"
           + ("" if install else "; try again with --install first"))

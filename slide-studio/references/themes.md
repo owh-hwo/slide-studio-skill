@@ -55,9 +55,30 @@ Show the user `assets/previews/index.html` (cover, a status table and a diagram 
    display). A Google font needs internet while presenting and while rendering.
 6. Logos: `"main"` (for light slides), `"main_dark"` (white version for cover and dividers),
    `"partner"` / `"partner_dark"` (presenter or consultant logo after the page number).
-   Paths are relative to the JSON file. SVG preferred; PNG at least 400px wide.
+   Paths are relative to the JSON file. SVG preferred; PNG at least 400px wide (a PNG stays
+   sharper in the PPTX, where an SVG logo becomes a cut from the slide render).
 7. Preview: `python scripts/preview_theme.py <project>/theme-<client>.json <out>.png`, open it
    for the user, iterate. Then build with `--theme <project>/theme-<client>.json`.
+
+## A client's PowerPoint template
+
+`build_pptx.py --template client.pptx [--layout "Name"]` builds the deck inside the client's
+file: its master, layouts, PowerPoint theme and slide size (another size scales everything by
+one factor). The template's own slides are dropped and titles go into the layout's title
+placeholder (one is added when the layout has none).
+
+By default every slide still looks like the HTML: the master's art is switched off on the slide
+(`showMasterSp="0"`) and the slide background is the HTML slide's own colour. So the deck theme
+decides the look, and the client's layouts are there when someone adds a slide in PowerPoint.
+Build the deck theme from the client's colours and logos (steps above) so both agree.
+
+`--template-art` keeps the master's background and logos on the slides instead. Then the deck
+theme has to suit that art: `paper` close to the template's background, `ink` readable on it,
+and no logos in the theme when the template already carries them.
+
+Fonts in the PPTX: Sarabun is bundled, installed for the user when missing and embedded by
+PowerPoint. Any other font must be installed on the building machine to be embedded; SVG logos
+go into the PPTX as pictures cut from the slide render.
 
 ## Re-skinning a finished deck
 
