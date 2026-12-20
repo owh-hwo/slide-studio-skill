@@ -109,6 +109,9 @@ The PDF from `render_slides.py` is one slide per page. Present from Chrome: S pr
   half-way. The scripts use `?preview=N`, which shows one slide without transition.
 - **"cannot write ...pptx: it is open in PowerPoint"** from build_pptx (a `~$` lock file shows
   it). Ask the user to close it and re-run.
+- **PowerPoint asks to repair the PPTX**, then shows only thumbnails: a PPTX built before v1.2.1 that
+  has a diagram node with no text (`name=[]`). Update the skill and rebuild. Since v1.2.1 the build
+  stops with "not written: text body without a paragraph" rather than deliver such a file.
 - **PPTX edits are lost on rebuild**: the HTML is the source. Edits made in PowerPoint must be
   carried back into the HTML by hand.
 - **Old decks**: a deck made before v1.2.0 has an old `diagrams/dg.py`, so its diagrams have no

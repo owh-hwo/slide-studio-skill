@@ -262,6 +262,7 @@ def para_xml(ctx, p, algn=None, mar_l=0.0, spc_bef=0.0, field=False):
 
 def body_xml(ctx, paras_xml, wrap="square", ins=(0, 0, 0, 0), anchor="t", tag="p:txBody"):
     l, t, r, b = (ctx.E(v) for v in ins)
+    paras_xml = paras_xml or "<a:p/>"         # a body with no paragraph makes PowerPoint ask to repair the file
     return (f'<{tag}><a:bodyPr wrap="{wrap}" lIns="{l}" tIns="{t}" rIns="{r}" bIns="{b}" anchor="{anchor}" '
             f'rtlCol="0"><a:noAutofit/></a:bodyPr><a:lstStyle/>{paras_xml}</{tag}>')
 

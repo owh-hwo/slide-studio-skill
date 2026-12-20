@@ -98,7 +98,27 @@ def add_notes(slide, section):
     return True
 
 
+def finish(prs):
+    """Open in the normal view, and refuse to write a file that PowerPoint would want to repair."""
+    broken = []
+    for part in prs.part.package.iter_parts():
+        name = str(part.partname)
+        if name == "/ppt/viewProps.xml":
+            part._blob = re.sub(rb'lastView="\w+"', b'lastView="sldView"', part.blob, count=1)
+        root = getattr(part, "_element", None)
+        if root is None:
+            continue
+        for body in root.iter("{*}txBody"):
+            if body.find("{*}p") is None:
+                who = body.getparent().find(".//{*}cNvPr")
+                broken.append(f"{name}: {who.get('name') if who is not None else 'table cell'}")
+    if broken:
+        raise SystemExit("not written: text body without a paragraph, PowerPoint would ask to repair the file:\n  "
+                         + "\n  ".join(broken))
+
+
 def save(prs, out):
+    finish(prs)
     try:
         prs.save(out)
     except PermissionError:
